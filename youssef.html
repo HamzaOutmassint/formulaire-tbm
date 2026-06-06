@@ -1,0 +1,687 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Formulaire TBM</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 30px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            box-shadow: 0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1);
+        }
+        .block {
+            border: 1px solid #ccc;
+            padding: 10px;
+            margin-top: 10px;
+        }
+        .option-block {
+            display: none;
+            margin-top: 10px;
+        }
+        .option-item {
+            margin-bottom: 5px;
+            display: flex;
+            align-items: center;
+            gap: 3px;
+        }
+        .option-item button{
+            margin-top: 0px
+        }
+        h2,h1{
+            text-align: center;
+        }
+        .remove-block {
+            background-color: #0085ba;
+            color: white;
+            border: none;
+            padding: 5px 10px;
+            cursor: pointer;
+        }
+
+        .form-block{
+            width: 100%;
+            position: relative;
+        }
+
+        .code-container {
+            max-width: 800px;
+            margin: 20px auto;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 10px;
+            background-color: #f8f9fa;
+            position: relative;
+        }
+
+        .code-container pre {
+            margin: 0;
+            overflow-x: auto;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+        }
+        .copy-btn {
+            position: absolute;
+            top: -6px;
+            right: 10px;
+            background-color: #0085ba;
+            border: none;
+            color: #fff;
+            border-radius: 5px;
+            padding: 5px 10px;
+            cursor: pointer;
+        }
+        .copy-btn:hover {
+            background-color: #0056b3;
+        }
+
+        /* Label styling */
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+            font-size: 14px;
+            color: #333;
+        }
+
+        /* Input field styling */
+        input[type="text"],
+        input[type="email"],
+        input[type="password"],
+        input[type="number"],
+        input[type="tel"],
+        input[type="url"],
+        textarea,
+        select {
+            width: 100% !important;
+            padding: 10px !important;
+            margin: 20px 0px !important;
+            border: 1px solid #ccc !important;
+            border-radius: 4px !important;
+            font-size: 14px !important;
+            color: #333 ;
+            box-sizing: border-box;
+        }
+
+        /* Textarea styling */
+        textarea {
+            min-height: 100px !important;
+            resize: vertical;
+        }
+
+        /* Button styling */
+        button{
+            display: inline-block;
+            padding: 10px 20px;
+            margin-top: 10px;
+            border: none;
+            border-radius: 4px;
+            background-color: #0085ba;
+            color: white;
+            font-size: 16px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+
+        button:hover,
+        input[type="submit"]:hover,
+        input[type="reset"]:hover {
+            background-color: #0085ba;
+        }
+
+        /* Checkbox and radio button styling */
+        input[type="checkbox"],
+        input[type="radio"] {
+            margin-right: 10px;
+        }
+
+        input[type="checkbox"] + label,
+        input[type="radio"] + label {
+            display: inline-block;
+            margin-bottom: 20px;
+            font-weight: normal;
+        }
+
+        /* Fieldset and legend styling */
+        fieldset {
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            padding: 10px;
+            margin-bottom: 20px;
+        }
+
+        legend {
+            padding: 0 10px;
+            font-weight: bold;
+            font-size: 16px;
+        }
+
+        .block-req{
+            display: block;
+
+        }
+        .block-req label{
+            display: block;
+            padding-bottom: 29px;
+        }
+        .block-req .input-radio{
+            margin-bottom: 10px;
+        }
+
+        /* inputs */
+        .block {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            gap: 3px;
+            position: relative;
+            border-radius: 5px;
+            background: white;
+            box-shadow: 0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1);
+        }
+
+        .block .remove-block{
+            margin-top: 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Choix du Type de Champ</h1>
+        <div class="preset-buttons">
+            <button type="button" id="preset1">Standard</button>
+            <button type="button" id="preset2">ACTIVITES</button>
+            <button type="button" id="preset3">RESTAURANTS</button>
+            <button type="button" id="preset4">AGAFAY</button>
+            <button type="button" id="preset5">Excursions</button>
+            <button type="button" id="preset6">Piscines</button>
+            <button type="button" id="preset7">SPA</button>
+            <button type="button" id="preset8">Hébergement</button>
+        </div>
+        <form id="formType">
+            <div id="blocksContainer"></div>
+            <button type="button" id="addBlock">Add Block</button>
+            <button type="button" id="generate">Générer</button>
+        </form>
+        <!-- Div pour afficher le code généré -->
+        <h2>Code pour le site</h2>
+        <div class="code-container">
+            <pre id="generatedCode"></pre>
+            <button class="copy-btn" id="copy-code-btn">Copier le code</button>
+        </div>
+
+        <h2>Code pour l'email</h2>
+        <div class="code-container">
+            <pre id="generatedCodeEmail"></pre>
+            <button class="copy-btn" id="copy-codeMail-btn">Copier le code</button>
+        </div>
+
+    </div>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const blocksContainer = document.getElementById('blocksContainer');
+            const addBlockBtn = document.getElementById('addBlock');
+            const generateBtn = document.getElementById('generate');
+            const generatedCodeDiv = document.getElementById('generatedCode');
+            const generatedCodeDivEmail = document.getElementById('generatedCodeEmail');
+            const copyMailCode = document.getElementById('copy-codeMail-btn');
+            const copyCode = document.getElementById('copy-code-btn');
+            const preset1Btn = document.getElementById('preset1');
+            const preset2Btn = document.getElementById('preset2');
+            const preset3Btn = document.getElementById('preset3');
+            const preset4Btn = document.getElementById('preset4');
+            const preset5Btn = document.getElementById('preset5');
+            const preset6Btn = document.getElementById('preset6');
+            const preset7Btn = document.getElementById('preset7');
+            const preset8Btn = document.getElementById('preset8');
+            let blocksArray = [];
+
+            // Function to add a new block
+            function addBlock(labelname = '', typefield = 'text', required = false, options = []) {
+                const blockIndex = blocksArray.length;
+
+                blocksArray.push({
+                    labelname: labelname,
+                    typefield: typefield,
+                    options: options,
+                    required: required
+                });
+
+                const block = document.createElement('div');
+                block.classList.add('block');
+                block.dataset.index = blockIndex;
+                //<!-- console.log("sdqsdqd" -->
+                block.innerHTML = `
+                    <div class="inputs">
+                        <label for="fieldName${blockIndex}">Name Label:</label>
+                        <input type="text" class="fieldName" name="fieldName" data-index="${blockIndex}" value="${labelname}">
+                    </div>
+                    <div>
+                        <label for="fieldType${blockIndex}">Name Input:</label>
+                        <select class="fieldType" name="fieldType" data-index="${blockIndex}">
+                            <option value="text" ${typefield === 'text' ? 'selected' : ''}>Text</option>
+                            <option value="email" ${typefield === 'email' ? 'selected' : ''}>Email</option>
+                            <option value="textarea" ${typefield === 'textarea' ? 'selected' : ''}>Textarea</option>
+                            <option value="select" ${typefield === 'select' ? 'selected' : ''}>Select</option>
+                            <option value="checkbox" ${typefield === 'checkbox' ? 'selected' : ''}>Checkbox</option>
+                            <option value="radio" ${typefield === 'radio' ? 'selected' : ''}>Radio Button</option>
+                            <option value="rangetime" ${typefield === 'rangetime' ? 'selected' : ''}>Range Time</option>
+                            <option value="phone" ${typefield === 'phone' ? 'selected' : ''}>Phone</option>
+                        </select>
+                    </div>
+                    <div class="option-block" data-index="${blockIndex}" ${typefield === 'select' || typefield === 'checkbox' || typefield === 'radio' ? 'style="display:block;"' : ''}>
+                        ${options.map((option, index) => `
+                            <div class="option-item">
+                                <input type="text" class="option-input" value="${option}" data-block-index="${blockIndex}" data-option-index="${index}">
+                                <button type="button" class="removeOption" data-block-index="${blockIndex}" data-option-index="${index}">Remove</button>
+                            </div>`).join('')}
+                    </div>
+                    <div>
+                        <button type="button" class="addOption" data-index="${blockIndex}" style="${typefield === 'select' || typefield === 'checkbox' || typefield === 'radio' ? 'display:block;' : 'display:none;'}">Add Option</button>
+                    </div>
+                    <div>
+                        <select class="multiple-select" data-index="${blockIndex}" style="${typefield === 'rangetime' ? 'display:block;' : 'display:none;'}" multiple>
+                            ' <option value="10:00 - 11:00@@10:00 - 11:00">10:00 - 11:00</option> <option value="11:00 - 12:00@@11:00 - 12:00">11:00 - 12:00</option><option value="12:00 - 13:00@@12:00 - 13:00">12:00 - 13:00</option> <option value="13:00 - 14:00@@13:00 - 14:00">13:00 - 14:00</option><option value="14:00 - 15:00@@14:00 - 15:00">14:00 - 15:00</option><option value="15:00 - 16:00@@15:00 - 16:00">15:00 - 16:00</option><option value="16:00 - 17:00@@16:00 - 17:00">16:00 - 17:00</option><option value="17:00 - 18:00@@17:00 - 18:00">17:00 - 18:00</option> <option value="18:00 - 19:00@@18:00 - 19:00">18:00 - 19:00</option>  <option value="19:00 - 20:00@@19:00 - 20:00">19:00 - 20:00</option>'
+                        </select>
+                    </div>
+                    <div class="block-req">
+                        <label>Required:</label>
+                        <div class="input-radio">
+                            <input type="radio" class="requiredYes" name="required${blockIndex}" value="yes" data-index="${blockIndex}" ${required ? 'checked' : ''}>
+                            <label for="requiredYes">Yes</label>
+                            <input type="radio" class="requiredNo" name="required${blockIndex}" value="no" data-index="${blockIndex}" ${!required ? 'checked' : ''}>
+                            <label for="requiredNo">No</label>
+                        </div>
+                    </div>
+                    <div>
+                        <button type="button" class="remove-block" data-index="${blockIndex}">Remove Block</button>
+                    </div>
+                `;
+
+                blocksContainer.appendChild(block);
+            }
+
+
+            // Function to add preset blocks
+            // Function to add preset blocks
+            function addPresetBlocks(preset) {
+                blocksArray = []; // Clear current blocks
+                blocksContainer.innerHTML = ''; // Clear current blocks from DOM
+
+                if (preset === 'TOUTES_LES_PRESTATIONS') {
+                    addBlock('Nom', 'text', true);
+                    addBlock('Prénom', 'text', true);
+                    addBlock('Email', 'email', true);
+                    addBlock('Téléphone', 'text', true);
+                    addBlock('Nombre de personnes', 'text', true);
+                    addBlock('Commentaires', 'textarea', false);
+                } else if (preset === 'ACTIVITES') {
+                    addBlock('Nom', 'text', true);
+                    addBlock('Prénom', 'text', true);
+                    addBlock('Email', 'email', true);
+                    addBlock('Téléphone', 'text', true);
+                    addBlock('Nombre de personnes', 'text', true);
+                    addBlock('Commentaires', 'textarea', false);
+                    addBlock('Choix de l’heure', 'rangetime', false, [
+                        "10:00 - 11:00@@10:00 - 11:00",
+                        "11:00 - 12:00@@11:00 - 12:00",
+                        "12:00 - 13:00@@12:00 - 13:00",
+                        "13:00 - 14:00@@13:00 - 14:00",
+                        "14:00 - 15:00@@14:00 - 15:00",
+                        "15:00 - 16:00@@15:00 - 16:00",
+                        "16:00 - 17:00@@16:00 - 17:00",
+                        "17:00 - 18:00@@17:00 - 18:00",
+                        "18:00 - 19:00@@18:00 - 19:00",
+                        "19:00 - 20:00@@19:00 - 20:00"
+                    ]);
+                    addBlock('Nombre d’enfants', 'text', true);
+                } else if (preset === 'RESTAURANTS') {
+                    addBlock('Nom', 'text', true);
+                    addBlock('Prénom', 'text', true);
+                    addBlock('Email', 'email', true);
+                    addBlock('Téléphone', 'text', true);
+                    addBlock('Nombre de personnes', 'text', true);
+                    addBlock('Commentaires', 'textarea', false);
+                    addBlock('Choix de l’heure', 'rangetime', false, [
+                        "10:00 - 11:00@@10:00 - 11:00",
+                        "11:00 - 12:00@@11:00 - 12:00",
+                        "12:00 - 13:00@@12:00 - 13:00",
+                        "13:00 - 14:00@@13:00 - 14:00",
+                        "14:00 - 15:00@@14:00 - 15:00",
+                        "15:00 - 16:00@@15:00 - 16:00",
+                        "16:00 - 17:00@@16:00 - 17:00",
+                        "17:00 - 18:00@@17:00 - 18:00",
+                        "18:00 - 19:00@@18:00 - 19:00",
+                        "19:00 - 20:00@@19:00 - 20:00"
+                    ]);
+                    addBlock('Choix du service', 'select', true, ['1er', '2ème']);
+                } else if (preset === 'AGAFAY') {
+                    addBlock('Nom', 'text', true);
+                    addBlock('Prénom', 'text', true);
+                    addBlock('Email', 'email', true);
+                    addBlock('Téléphone', 'text', true);
+                    addBlock('Nombre de personnes', 'text', true);
+                    addBlock('Commentaires', 'textarea', false);
+                    addBlock('Choix de formule', 'select', true);
+                } else if (preset === 'EXCURSIONS') {
+                    addBlock('Nom', 'text', true);
+                    addBlock('Prénom', 'text', true);
+                    addBlock('Email', 'email', true);
+                    addBlock('Téléphone', 'text', true);
+                    addBlock('Nombre de personnes', 'text', true);
+                    addBlock('Commentaires', 'textarea', false);
+                    addBlock('Choix du programme', 'select', true);
+                } else if (preset === 'PISCINES') {
+                    addBlock('Nom', 'text', true);
+                    addBlock('Prénom', 'text', true);
+                    addBlock('Email', 'email', true);
+                    addBlock('Téléphone', 'text', true);
+                    addBlock('Nombre de personnes', 'text', true);
+                    addBlock('Commentaires', 'textarea', false);
+                    addBlock('Choix de formule', 'select', true);
+                    addBlock('Nombre d’enfants', 'text', true);
+                } else if (preset === 'SPA') {
+                    addBlock('Nom', 'text', true);
+                    addBlock('Prénom', 'text', true);
+                    addBlock('Email', 'email', true);
+                    addBlock('Téléphone', 'text', true);
+                    addBlock('Nombre de personnes', 'text', true);
+                    addBlock('Commentaires', 'textarea', false);
+                    addBlock('Choix de prestation', 'select', true);
+                    addBlock('Choix de l’heure de réservation', 'rangetime', false, [
+                        "10:00 - 11:00@@10:00 - 11:00",
+                        "11:00 - 12:00@@11:00 - 12:00",
+                        "12:00 - 13:00@@12:00 - 13:00",
+                        "13:00 - 14:00@@13:00 - 14:00",
+                        "14:00 - 15:00@@14:00 - 15:00",
+                        "15:00 - 16:00@@15:00 - 16:00",
+                        "16:00 - 17:00@@16:00 - 17:00",
+                        "17:00 - 18:00@@17:00 - 18:00",
+                        "18:00 - 19:00@@18:00 - 19:00",
+                        "19:00 - 20:00@@19:00 - 20:00"
+                    ]);
+                } else if (preset === 'HEBERGEMENT') {
+                    addBlock('Nombre de nuits', 'text', true);
+                    addBlock('Nombre de personnes', 'text', true);
+                    addBlock('Nombre de chambres', 'text', true);
+                    addBlock('Choix de catégorie', 'select', true, ['simple', 'double', 'triple', 'standard', 'supérieure']);
+                    addBlock('Choix du supplément', 'select', true, ['demi-pension', 'pension complète']);
+                }
+            }
+            // Add block button click event
+            addBlockBtn.addEventListener('click', function() {
+                addBlock('', 'text', false);
+            });
+    // Preset buttons click events
+            preset1Btn.addEventListener('click', function() {
+                addPresetBlocks('TOUTES_LES_PRESTATIONS');
+            });
+
+            preset2Btn.addEventListener('click', function() {
+                addPresetBlocks('ACTIVITES');
+            });
+
+            preset3Btn.addEventListener('click', function() {
+                addPresetBlocks('RESTAURANTS');
+            });
+
+            preset4Btn.addEventListener('click', function() {
+                addPresetBlocks('AGAFAY');
+            });
+
+    // Add more buttons for other presets
+            preset5Btn.addEventListener('click', function() {
+                addPresetBlocks('EXCURSIONS');
+            });
+
+            preset6Btn.addEventListener('click', function() {
+                addPresetBlocks('PISCINES');
+            });
+
+            preset7Btn.addEventListener('click', function() {
+                addPresetBlocks('SPA');
+            });
+
+            preset8Btn.addEventListener('click', function() {
+                addPresetBlocks('HEBERGEMENT');
+            });
+
+
+            // Generate button click event
+            generateBtn.addEventListener('click', function() {
+                let shortCodeEmail = '<div style="text-align:left;word-wrap: break-word;">';
+                let shortcodes = `<div class="wpbc__form__div">
+                <r>
+                    <c>
+                        <r>
+                            <c>
+                                [calendar]
+                            </c>
+                            <spacer>width:40px;</spacer>
+                        </r>
+                    </c>
+                    <c>`;
+                shortcodes += generateShortcodes(blocksArray);
+                shortcodes += '<r> <c>[captcha]</c> </r><r><c>[submit class:fusion-button "Demande de réservation"]</c></r> </c></r></div>';
+                shortCodeEmail += generateShortCodesEmail(blocksArray);
+                shortCodeEmail += '</div>'
+                generatedCodeDiv.textContent = shortcodes; // Affiche le code généré dans le div
+                generatedCodeDivEmail.textContent = shortCodeEmail; // Affiche le code généré dans le div
+            });
+
+            generatedCodeDiv.addEventListener('click', function(event) {
+                const textarea = document.createElement('textarea');
+                textarea.value = this.textContent.trim();
+                document.body.appendChild(textarea);
+                textarea.select();
+                document.execCommand('copy');
+                document.body.removeChild(textarea);
+                //copyCode.innerHTML = 'Code Copié!';
+                alert('Le code généré a été copié dans votre presse-papiers.');
+            });
+
+            generatedCodeDivEmail.addEventListener('click', function(event) {
+                const textarea = document.createElement('textarea');
+                textarea.value = this.textContent.trim();
+                document.body.appendChild(textarea);
+                textarea.select();
+                document.execCommand('copy');
+                document.body.removeChild(textarea);
+                //copyMailCode.innerHTML = 'Code Copié!';
+                alert('Le code généré a été copié dans votre presse-papiers.');
+            });
+
+            blocksContainer.addEventListener('change', function(event) {
+                if (event.target.classList.contains('multiple-select')) {
+                    const blockIndex = event.target.dataset.index;
+                    const blockData = blocksArray[blockIndex];
+                    const selectedOptions = Array.from(event.target.selectedOptions).map(option => option.value);
+                    blockData.options = selectedOptions;
+                }
+            });
+
+            // Function to generate shortcodes from blocksArray
+            function generateShortcodes(blocks) {
+                return blocks.map(block => {
+                    let shortcode = '';
+                    const labelNameSnakeCase = block.labelname.toLowerCase().replace(/ /g, '_').normalize("NFD").replace(/[\u0300-\u036f]/g, "");;
+                    if (block.typefield === 'text' || block.typefield === 'textarea' || block.typefield === 'email' ) {
+                        shortcode += `
+                        <r>
+                            <c>
+                                <l>${block.labelname}</l><br />
+                                [${block.typefield}${block.required ? '*' : ''} ${labelNameSnakeCase}]
+                            </c>
+                        </r>`;
+                    } else if (block.typefield === 'select' || block.typefield === 'checkbox' || block.typefield === 'radio') {
+                        shortcode += `
+                        <r>
+                            <c>
+                                <l>${block.labelname}</l><br />
+                                [${block.typefield}${block.required ? '*' : ''} ${labelNameSnakeCase}`;
+                        if (block.options.length > 0) {
+                            shortcode += ' ' + block.options.map(option => `"${option}"`).join(' ');
+                        }
+                        shortcode += `]
+                            </c>
+                        </r>`;
+                    } else if (block.typefield === 'rangetime') {
+                        shortcode += `
+                        <r>
+                            <c>
+                                <l>${block.labelname}</l> <br />
+                                [select rangetime  ${labelNameSnakeCase} `;
+                        shortcode += block.options.map(option => `"${option}"`).join(' ');
+                        shortcode += `]
+                            </c>
+                         </r>`;
+                    }else if (block.typefield === "phone"){
+                        shortcode += `
+                        <r>
+                            <c>
+                                <l>${block.labelname}</l><br />
+                                <r style="flex-flow:row; justify-content:flex-start">
+                                  <r style="max-width:100px; margin-right: 8px;"> [select ${labelNameSnakeCase+"_indicatif"} "MAR@@+212"  "USA@@+1" "PRT@@+351" "CHE@@+41" "NLD@@+31" "BEL@@+32" "ITA@@+39" "GBR@@+44" "DEU@@+49" "ESP@@+34" "FRA@@+33" "Other@@" ] </r> 
+                                  <r> [${"text"}${block.required ? '*' : ''} ${labelNameSnakeCase}]</r> 
+                                </r>
+                            </c>
+                        </r>`;
+                    }
+                    return shortcode;
+                }).join('\n');
+            }
+
+            // Function to generate shortcodes for email
+            function generateShortCodesEmail(blocks) {
+                return blocks.map(block => {
+                    let shortcode = '';
+                  
+                    const labelNameSnakeCase = block.labelname.toLowerCase().replace(/ /g, '_').normalize("NFD").replace(/[\u0300-\u036f]/g, "");;
+
+                    //shortcode += `<strong>${block.labelname} </strong>:<span class="fieldvalue">+212 [${labelNameSnakeCase}]</span><br/>`;
+
+                    if (block.typefield === "phone") {
+                        // Find the matching shortcode for the country code selection 
+                
+                     
+            
+                            shortcode += `<strong>${block.labelname} </strong>:<span class="fieldvalue">[${labelNameSnakeCase}_indicatif] [${labelNameSnakeCase}]</span><br/>`; 
+                        
+                    } else {
+                        // For other fields, just use the standard formatting
+                        shortcode += `<strong>${block.labelname} </strong>:<span class="fieldvalue">[${labelNameSnakeCase}]</span><br/>`;
+                    }
+
+                    return shortcode;
+                }).join('\n');
+            }
+
+            // Event delegation for dynamic elements
+            blocksContainer.addEventListener('change', function(event) {
+                const blockIndex = event.target.dataset.index;
+                const blockData = blocksArray[blockIndex];
+                if (event.target.classList.contains('fieldType')) {
+                    blockData.typefield = event.target.value;
+                    const optionBlock = event.target.closest('.block').querySelector('.option-block');
+                    const addOptionBtn = event.target.closest('.block').querySelector('.addOption');
+                    const multipleSelect = event.target.closest('.block').querySelector('.multiple-select');
+
+                    if (event.target.value === 'select' || event.target.value === 'checkbox' || event.target.value === 'radiobutton') {
+                        optionBlock.style.display = 'block';
+                                                multipleSelect.style.display = 'none';
+                        addOptionBtn.style.display = 'block';
+                    } else if (event.target.value === 'rangetime') {
+
+                        multipleSelect.style.display = 'block';
+                        optionBlock.style.display = 'none';
+                        addOptionBtn.style.display = 'none';
+                        blockData.options =  [
+
+                    ];  // Clear options if not select, checkbox, or radiobutton
+                    } else {
+                        optionBlock.style.display = 'none';
+                        addOptionBtn.style.display = 'none';
+                                                multipleSelect.style.display = 'none';
+                        blockData.options = [];  // Clear options if not select, checkbox, or radiobutton
+                    }
+                } else if (event.target.classList.contains('fieldName')) {
+                    blockData.labelname = event.target.value;
+                } else if (event.target.classList.contains('requiredYes') || event.target.classList.contains('requiredNo')) {
+                    blockData.required = event.target.value === 'yes';
+                }
+            });
+
+            blocksContainer.addEventListener('click', function(event) {
+                const blockIndex = event.target.dataset.index;
+                const blockData = blocksArray[blockIndex];
+                // Add option button click event
+                if (event.target.classList.contains('addOption')) {
+                    const optionBlock = event.target.closest('.block').querySelector('.option-block');
+                    const optionItem = document.createElement('div');
+                    optionItem.classList.add('option-item');
+                    const optionIndex = blockData.options.length;
+                    optionItem.innerHTML = `
+                            <input type="text" class="option-input" placeholder="Option" data-block-index="${blockIndex}" data-option-index="${optionIndex}">
+                            <button type="button" class="removeOption" data-block-index="${blockIndex}" data-option-index="${optionIndex}">Remove</button>
+                        `;
+                    optionBlock.appendChild(optionItem);
+                    blockData.options.push('');  // Add empty option to the options array
+                }
+                // Remove option button click event
+                if (event.target.classList.contains('removeOption')) {
+                    const blockIndex = event.target.dataset.blockIndex;
+                    const optionIndex = event.target.dataset.optionIndex;
+                    const blockData = blocksArray[blockIndex];
+                    blockData.options.splice(optionIndex, 1);
+                    event.target.closest('.option-item').remove();
+                    updateOptionIndexes(blockIndex);
+                }
+                // Remove block button click event
+                if (event.target.classList.contains('remove-block')) {
+                    blocksArray.splice(blockIndex, 1);
+                    event.target.closest('.block').remove();
+                    updateBlocksIndexes();
+                }
+            });
+
+            blocksContainer.addEventListener('input', function(event) {
+                const blockIndex = event.target.dataset.blockIndex;
+                const optionIndex = event.target.dataset.optionIndex;
+                const blockData = blocksArray[blockIndex];
+                if (event.target.classList.contains('option-input')) {
+                    blockData.options[optionIndex] = event.target.value;
+                }
+            });
+
+            function updateBlocksIndexes() {
+                const blocks = blocksContainer.querySelectorAll('.block');
+                blocks.forEach((block, index) => {
+                    block.dataset.index = index;
+                    const fields = block.querySelectorAll('[data-index]');
+                    fields.forEach(field => {
+                        field.dataset.index = index;
+                    });
+                    const blockData = blocksArray[index];
+                    updateOptionIndexes(index);
+                });
+            }
+
+            function updateOptionIndexes(blockIndex) {
+                const block = blocksContainer.querySelector(`.block[data-index="${blockIndex}"]`);
+                const optionItems = block.querySelectorAll('.option-item');
+                optionItems.forEach((item, index) => {
+                    item.querySelector('.option-input').dataset.optionIndex = index;
+                    item.querySelector('.removeOption').dataset.optionIndex = index;
+                });
+            }
+        });
+    </script>
+</body>
+</html>
